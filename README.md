@@ -82,6 +82,13 @@ docker run -p 8000:8000 -e GROQ_API_KEY=your-key -v repogrill-data:/app/data rep
 ```
 Open <http://localhost:8000>
 
+## Deploy to Render
+The repo includes a [render.yaml](render.yaml) Blueprint that builds the same Docker image.
+1. In the Render dashboard choose **New → Blueprint** and pick this repository.
+2. Enter your `GROQ_API_KEY` when asked, then deploy. Health check: `/api/health`.
+
+On the free plan the service sleeps after 15 minutes idle (the first visit then takes about a minute), and past interviews are lost on restart. To keep them, switch to a paid plan and enable the disk in `render.yaml`.
+
 ## API
 | Method | Endpoint | What it does |
 |---|---|---|

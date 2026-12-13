@@ -1,0 +1,22 @@
+# Render Blueprint: one web service built from the Dockerfile.
+# Deploy: Render dashboard -> New -> Blueprint -> pick this repo. Render asks for GROQ_API_KEY.
+services:
+  - type: web
+    name: repogrill
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    branch: main
+    autoDeploy: true
+    healthCheckPath: /api/health
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false # secret: entered in the dashboard, never stored in git
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+    # The free plan has no persistent disk, so the SQLite database (history) resets on every
+    # restart or redeploy. To keep it, switch to plan: starter and uncomment:
+    # disk:
+    #   name: data
+    #   mountPath: /app/data
+    #   sizeGB: 1
