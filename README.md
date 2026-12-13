@@ -18,18 +18,18 @@ An AI interviewer that reads your GitHub repository and questions you about your
 ## How it works
 ```mermaid
 flowchart LR
-    A[GitHub URL] --> B[Clone repo]
-    B --> C[Chunk by function / class<br/>ast + tree-sitter]
-    C --> D[Embed chunks<br/>bge-small, local]
-    D --> E[(SQLite / SQLAlchemy)]
-    E --> F[Pick topics<br/>biggest function per file]
-    F --> G[LLM asks a question]
-    G --> H[Student answers]
-    H --> I[Retrieve related code<br/>vector search = RAG]
-    I --> J[LLM grades and<br/>decides follow-up]
+    A["GitHub URL"] --> B["Clone repo"]
+    B --> C["Chunk by function / class<br/>ast + tree-sitter"]
+    C --> D["Embed chunks<br/>bge-small, local"]
+    D --> E[("SQLite / SQLAlchemy")]
+    E --> F["Pick topics<br/>biggest function per file"]
+    F --> G["LLM asks a question"]
+    G --> H["Student answers"]
+    H --> I["Retrieve related code<br/>vector search = RAG"]
+    I --> J["LLM grades and<br/>decides follow-up"]
     J -->|follow-up| G
     J -->|next topic| F
-    J -->|done| K[Scorecard + study plan]
+    J -->|done| K["Scorecard + study plan"]
 ```
 
 1. **Read**: clones the repo and splits the code into chunks, one per function or class. Python uses the built-in `ast` module; JavaScript, TypeScript and Java use tree-sitter (including React arrow components, Express route handlers, and big Java classes split per method). Other languages fall back to line-based chunks.
